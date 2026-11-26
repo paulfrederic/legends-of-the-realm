@@ -1810,9 +1810,9 @@ const PAYMENT_LINKS = {
   fr: ""
 };
 const MAILCHIMP = {
-  dc:  "",   // e.g. "us14"
-  u:   "",   // e.g. "a1b2c3d4e5f6g7h8i9j0k"
-  id:  "",   // e.g. "1a2b3c4d5e"
+  dc:  "consulto.us12",   // e.g. "us14"
+  u:   "f21975acd4061681076a7e1c0",   // e.g. "a1b2c3d4e5f6g7h8i9j0k"
+  id:  "f5590ac68f",   // e.g. "1a2b3c4d5e"
   tag: "legends-preorder-waitlist"
 };
 /* ════════════════════════════════════════════════════════════════ */
@@ -1856,8 +1856,8 @@ function mcSubscribe(email, cb) {
   const cbName = 'mc_cb_' + Math.floor(Math.random() * 1e9);
   const params = new URLSearchParams({
     u: MAILCHIMP.u, id: MAILCHIMP.id, EMAIL: email,
-    EDITION: selectedEdition().toUpperCase(), MMERGE_LANG: CURRENT_LANG.toUpperCase(),
-    'tags': MAILCHIMP.tag, c: cbName
+    EDITION: selectedEdition().toUpperCase(), LANG: CURRENT_LANG.toUpperCase(),
+    c: cbName
   });
   const s = document.createElement('script');
   const timer = setTimeout(() => { cleanup(); cb('error'); }, 10000);
